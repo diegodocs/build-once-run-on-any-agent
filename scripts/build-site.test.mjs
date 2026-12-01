@@ -75,18 +75,18 @@ test("no-deck build includes public assets only and clears stale slides", async 
   const flat = await readFile(path.join(output, "flat/index.html"), "utf8");
   assert.match(flat, /http-equiv="refresh" content="0;url=\.\.\/"/);
   for (const url of [
-    "https://github.com/githubevents/build-once-run-on-any-agent/tree/main/slides",
-    "https://github.com/githubevents/build-once-run-on-any-agent",
+    "https://github.com/diegodocs/build-once-run-on-any-agent/tree/main/slides",
+    "https://github.com/diegodocs/build-once-run-on-any-agent",
     "https://www.youtube.com/watch?v=ZQ0Qq6LlAmI",
     "https://music.youtube.com/watch?v=Frti3HfdNLw",
     "https://x.com/acolombiadev",
     "https://www.linkedin.com/in/shishir-tewari-36113514/",
     "https://www.procore.com/",
     "https://gh.io/sessionsurvey",
-    "https://github.com/githubevents/build-once-run-on-any-agent/blob/main/README.md",
-    "https://github.com/githubevents/build-once-run-on-any-agent/tree/main/demos/proof-agent",
-    "https://github.com/githubevents/build-once-run-on-any-agent/tree/main/demos/proof-review",
-    "https://github.com/githubevents/build-once-run-on-any-agent/blob/main/demos/dataforge/examples/support-desk/DEMO.md",
+    "https://github.com/diegodocs/build-once-run-on-any-agent/blob/main/README.md",
+    "https://github.com/diegodocs/build-once-run-on-any-agent/tree/main/demos/proof-agent",
+    "https://github.com/diegodocs/build-once-run-on-any-agent/tree/main/demos/proof-review",
+    "https://github.com/diegodocs/build-once-run-on-any-agent/blob/main/demos/dataforge/examples/support-desk/DEMO.md",
   ]) assert.ok(html.includes(`href="${url}"`), `Missing link ${url}`);
   assert.doesNotMatch(html, /(?:href|src)="\//);
 });
